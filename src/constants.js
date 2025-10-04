@@ -35,9 +35,9 @@ export const STORAGE_KEYS = {
 
 export const COLOR = {
   // Earth palette (values kept under original keys for compatibility)
-  fire: 0x6b5a49,        // Primary earthen brown (used previously as COLOR.fire)
-  darkFire: 0x3c3f46,    // Basalt/dark stone
-  midFire: 0xcaa36b,     // Sandstone / mid earth
+  earth: 0x6b5a49,        // Primary earthen brown (used previously as COLOR.fire)
+  darkEarth: 0x3c3f46,    // Basalt/dark stone
+  midEarth: 0xcaa36b,     // Sandstone / mid earth
   white: 0xfff5e6,       // Warm white (unchanged)
   hp: 0xc94b2a,          // Earth-tinged red for HP
   mp: 0x7ec1c7,          // Crystal teal for energy/mana

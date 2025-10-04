@@ -976,7 +976,7 @@ const aimPreview = null;
 
 const attackPreview = null;
 
-const selectionRing = createGroundRing(0.9, 1.05, COLOR.fire, 0.55);
+const selectionRing = createGroundRing(0.9, 1.05, COLOR.earth, 0.55);
 selectionRing.visible = true;
 effects.indicators.add(selectionRing);
 
@@ -2337,7 +2337,7 @@ function updateIndicators(dt) {
     selectionRing.visible = true;
     const p = selectedUnit.pos();
     selectionRing.position.set(p.x, 0.02, p.z);
-    const col = selectedUnit.team === "enemy" ? COLOR.village : COLOR.fire;
+    const col = selectedUnit.team === "enemy" ? COLOR.village : COLOR.earth;
     selectionRing.material.color.setHex(col);
   } else {
     selectionRing.visible = false;

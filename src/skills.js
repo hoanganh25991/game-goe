@@ -79,8 +79,8 @@ export class SkillsSystem {
   _fx(def) {
     const e = (def && def.effects) || {};
     return {
-      beam: e.beamColor ?? e.beam ?? COLOR.fire,      // Stone projectile beam
-      impact: e.impactColor ?? e.impact ?? COLOR.midFire,  // Sandstone impact
+      beam: e.beamColor ?? e.beam ?? COLOR.earth,      // Stone projectile beam
+      impact: e.impactColor ?? e.impact ?? COLOR.midEarth,  // Sandstone impact
       ring: e.ringColor ?? e.ring ?? COLOR.ember,     // Pebble ring
       arc: e.arcColor ?? e.arc ?? 0xffa500,           // Sandstone arc
       hand: e.handColor ?? e.hand ?? COLOR.ember,     // Pebble hand
@@ -317,14 +317,14 @@ export class SkillsSystem {
     const dmg = Math.max(1, Math.floor(baseDmg * (up.dmgMul || 1)));
     
     this.effects.spawnFireball(from, to, {
-      color: COLOR.fire,
+      color: COLOR.earth,
       size: 0.35,
       speed: 25,
       onComplete: (hitPos) => {
         // Impact explosion at target
-        this.effects.spawnStrike(hitPos, 1.2, COLOR.fire);
+        this.effects.spawnStrike(hitPos, 1.2, COLOR.earth);
         if (hasValidTarget) {
-          this.effects.spawnHitDecal(target.pos(), COLOR.fire);
+          this.effects.spawnHitDecal(target.pos(), COLOR.earth);
         }
       }
     });
@@ -1158,7 +1158,7 @@ export class SkillsSystem {
         }
 
         try {
-          this.effects.spawnStrike(impact, 3, s.fx?.impact || COLOR.midFire);
+          this.effects.spawnStrike(impact, 3, s.fx?.impact || COLOR.midEarth);
           audio.sfx("strike");
         } catch (_) {}
 
@@ -1208,11 +1208,11 @@ export class SkillsSystem {
           try {
             // Clone fires stone projectiles at enemies
             this.effects.spawnFireball(from, to, {
-              color: COLOR.fire,
+              color: COLOR.earth,
               size: 0.3,
               speed: 25,
               onComplete: () => {
-                this.effects.spawnStrike(target.pos(), 0.9, COLOR.midFire);
+                this.effects.spawnStrike(target.pos(), 0.9, COLOR.midEarth);
                 this.effects.spawnArcNoisePath(from, to, COLOR.ember, 0.08);
               }
             });
@@ -1238,7 +1238,7 @@ export class SkillsSystem {
         const r = Math.random() * (tot.radius || 12);
         const pt = tot.pos.clone().add(new THREE.Vector3(Math.cos(ang) * r, 0, Math.sin(ang) * r));
         try {
-          const col = (tot.fx && (tot.fx.impact || tot.fx.ring)) || COLOR.midFire;
+          const col = (tot.fx && (tot.fx.impact || tot.fx.ring)) || COLOR.midEarth;
           this.effects.spawnStrike(pt, 2.4, col);
           this.effects.spawnRingPulse(pt, 1.8, col, 0.25, 0.45, 0.4);
         } catch (_) {}

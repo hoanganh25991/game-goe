@@ -4,7 +4,7 @@ import { now } from "./utils.js";
 import { handWorldPos, leftHandWorldPos } from "./entities.js";
 
 // Normalize color inputs from various formats ("0x66ffc2", "#66ffc2", 0x66ffc2, 6750146)
-function normalizeColor(c, fallback = COLOR.fire) {
+function normalizeColor(c, fallback = COLOR.earth) {
   try {
     if (typeof c === "number" && Number.isFinite(c)) return c >>> 0;
     if (typeof c === "string") {
@@ -63,7 +63,7 @@ export class EffectsManager {
   }
 
   // ----- Indicator helpers -----
-  spawnMovePing(point, color = COLOR.fire) {
+  spawnMovePing(point, color = COLOR.earth) {
     const ring = createGroundRing(0.6, 0.85, color, 0.8);
     ring.position.set(point.x, 0.02, point.z);
     this.indicators.add(ring);
@@ -92,7 +92,7 @@ export class EffectsManager {
   // ----- Projectile helpers -----
    // Boulder projectile that travels from source to target with trail
   spawnFireball(from, to, opts = {}) {
-    const color = opts.color || COLOR.fire;
+    const color = opts.color || COLOR.earth;
     const size = opts.size || 0.4;
     const speed = opts.speed || 20;
     const trail = opts.trail !== false;
@@ -141,7 +141,7 @@ export class EffectsManager {
   }
 
   // ----- Beam helpers -----
-  spawnBeam(from, to, color = COLOR.fire, life = 0.12) {
+  spawnBeam(from, to, color = COLOR.earth, life = 0.12) {
     // Avoid allocating temporary vectors for simple two-point lines by reusing instance temps.
     const p0 = this._tmpVecA.copy(from);
     const p1 = this._tmpVecB.copy(to);
@@ -154,7 +154,7 @@ export class EffectsManager {
   }
 
    // Stone stream with flickering dust/pebbles (continuous earth effects)
-  spawnFireStream(from, to, color = COLOR.fire, life = 0.12, segments = 10, amplitude = 0.6) {
+  spawnFireStream(from, to, color = COLOR.earth, life = 0.12, segments = 10, amplitude = 0.6) {
     // Use temporaries to compute dir/normal/up without allocations.
     const dir = this._tmpVecA.copy(to).sub(this._tmpVecB.copy(from));
     const normal = this._tmpVecC.set(-dir.z, 0, dir.x).normalize();
@@ -225,7 +225,7 @@ export class EffectsManager {
   }
 
   // Auto-scaling multi-pass stone stream for thickness by distance (continuous earth stream)
-  spawnFireStreamAuto(from, to, color = COLOR.fire, life = 0.12) {
+  spawnFireStreamAuto(from, to, color = COLOR.earth, life = 0.12) {
     const dir = to.clone().sub(from);
     const length = dir.length() || 1;
     const normal = new THREE.Vector3(-dir.z, 0, dir.x).normalize();
@@ -297,21 +297,21 @@ export class EffectsManager {
     }
   }
 
-  spawnArcNoisePath(from, to, color = COLOR.midFire, life = 0.08, passes = 2) {
+  spawnArcNoisePath(from, to, color = COLOR.midEarth, life = 0.08, passes = 2) {
     for (let i = 0; i < passes; i++) {
       this.spawnFireStream(from, to, color, life, 6, 0.2);
     }
   }
 
   // ----- Impact helpers -----
-  spawnHitDecal(center, color = COLOR.midFire) {
+  spawnHitDecal(center, color = COLOR.midEarth) {
     const ring = createGroundRing(0.2, 0.55, color, 0.5);
     ring.position.set(center.x, 0.02, center.z);
     this.indicators.add(ring);
     this.queue.push({ obj: ring, until: now() + 0.22 * FX.timeScale, fade: true, mat: ring.material, scaleRate: 1.3 });
   }
 
-  spawnStrike(point, radius = 2, color = COLOR.fire) {
+  spawnStrike(point, radius = 2, color = COLOR.earth) {
     // STONE PILLAR: Multiple layered pillars and shards erupting from ground with gradient colors
     const fireColors = [
       0xcaa36b,  // Sandstone core
@@ -373,7 +373,7 @@ export class EffectsManager {
   }
   
   // Expanding ground ring pulse (scales and fades)
-  spawnRingPulse(center, radius = 6, color = COLOR.midFire, duration = 0.35, width = 0.6, opacity = 0.55) {
+  spawnRingPulse(center, radius = 6, color = COLOR.midEarth, duration = 0.35, width = 0.6, opacity = 0.55) {
     try {
       const ring = createGroundRing(Math.max(0.05, radius - width * 0.5), radius + width * 0.5, color, opacity);
       ring.position.set(center.x, 0.02, center.z);
@@ -384,7 +384,7 @@ export class EffectsManager {
   }
 
   // Cage of vertical bars for "Stone Prison" and similar effects
-  spawnCage(center, radius = 12, color = COLOR.fire, duration = 0.6, bars = 12, height = 2.2) {
+  spawnCage(center, radius = 12, color = COLOR.earth, duration = 0.6, bars = 12, height = 2.2) {
     try {
       const g = new THREE.Group();
       const mats = [];
@@ -415,7 +415,7 @@ export class EffectsManager {
   }
 
   // Shield bubble that follows an entity and gently pulses
-  spawnShieldBubble(entity, color = COLOR.fire, duration = 6, radius = 1.7) {
+  spawnShieldBubble(entity, color = COLOR.earth, duration = 6, radius = 1.7) {
     try {
       const mat = new THREE.MeshBasicMaterial({ color: normalizeColor(color), transparent: true, opacity: 0.22, wireframe: true });
       const bubble = new THREE.Mesh(new THREE.SphereGeometry(radius, 24, 16), mat);
@@ -437,7 +437,7 @@ export class EffectsManager {
   }
 
   // Storm cloud disc hovering over an area (rotates and fades)
-  spawnStormCloud(center, radius = 12, color = COLOR.fire, duration = 6, height = 3.6) {
+  spawnStormCloud(center, radius = 12, color = COLOR.earth, duration = 6, height = 3.6) {
     try {
       const thick = Math.max(0.6, radius * 0.08);
     const torus = new THREE.Mesh(
@@ -452,7 +452,7 @@ export class EffectsManager {
   }
 
   // Orbiting energy orbs around an entity for a short duration
-  spawnOrbitingOrbs(entity, color = COLOR.fire, opts = {}) {
+  spawnOrbitingOrbs(entity, color = COLOR.earth, opts = {}) {
     try {
       const count = Math.max(1, opts.count ?? 4);
       const r = Math.max(0.4, opts.radius ?? 1.2);
@@ -465,7 +465,7 @@ export class EffectsManager {
       for (let i = 0; i < count; i++) {
         const orb = new THREE.Mesh(
           new THREE.SphereGeometry(size, 10, 10),
-      new THREE.MeshBasicMaterial({ color: normalizeColor(COLOR.midFire), transparent: true, opacity: 0.9 })
+      new THREE.MeshBasicMaterial({ color: normalizeColor(COLOR.midEarth), transparent: true, opacity: 0.9 })
     );
         group.add(orb);
         children.push(orb);
@@ -491,7 +491,7 @@ export class EffectsManager {
     const p = left ? leftHandWorldPos(player) : handWorldPos(player);
     const s = new THREE.Mesh(
       new THREE.SphereGeometry(0.28, 12, 12),
-      new THREE.MeshBasicMaterial({ color: normalizeColor(COLOR.midFire), transparent: true, opacity: 0.9 })
+      new THREE.MeshBasicMaterial({ color: normalizeColor(COLOR.midEarth), transparent: true, opacity: 0.9 })
     );
     s.position.copy(p);
     this.transient.add(s);
@@ -573,7 +573,7 @@ export class EffectsManager {
       const len = 0.35 + Math.random() * 0.5 * strength;
       const to = origin.clone().add(dir.multiplyScalar(len));
       // Fire sparks/embers
-      this.spawnBeam(origin.clone(), to, COLOR.midFire, 0.06);
+      this.spawnBeam(origin.clone(), to, COLOR.midEarth, 0.06);
     }
   }
 
@@ -582,7 +582,7 @@ export class EffectsManager {
     if (!player) return;
     const a = handWorldPos(player);
     const b = leftHandWorldPos(player);
-    this.spawnFireStreamAuto(a, b, COLOR.midFire, life);
+    this.spawnFireStreamAuto(a, b, COLOR.midEarth, life);
   }
 
   // ----- Frame update -----
@@ -628,7 +628,7 @@ export class EffectsManager {
             -0.2 - Math.random() * 0.3,
             (Math.random() - 0.5) * 0.3
           ));
-          this.spawnBeam(trailPos, trailEnd, e.trailColor || COLOR.fire, 0.08);
+          this.spawnBeam(trailPos, trailEnd, e.trailColor || COLOR.earth, 0.08);
         }
         
         // Check if reached destination
