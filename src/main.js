@@ -1427,7 +1427,7 @@ function attemptAutoBasic() {
     } catch (err) {
       player.attackMove = false;
     }
-    effects.spawnTargetPing(nearest);
+    effects.spawnTargetPing(nearest, COLOR.village);
     skills.tryBasicAttack(player, nearest);
   } catch (e) {}
 }
@@ -1454,7 +1454,7 @@ renderer.domElement.addEventListener("mousedown", (e) => {
     if (obj && obj.type === "enemy") {
       // Select enemy manually instead of auto-targeting/auto-attacking.
       selectedUnit = obj.enemy;
-      effects.spawnTargetPing(obj.enemy);
+      effects.spawnTargetPing(obj.enemy, COLOR.village);
     } else {
       const p = raycast.raycastGround();
       if (p) {
@@ -1486,7 +1486,7 @@ renderer.domElement.addEventListener("mousedown", (e) => {
         } catch (err) {
           player.attackMove = false;
         }
-        effects.spawnTargetPing(obj.enemy);
+        effects.spawnTargetPing(obj.enemy, COLOR.village);
         try { skills.tryBasicAttack(player, obj.enemy); } catch (_) {}
       }
     } else {
@@ -1523,7 +1523,7 @@ window.addEventListener("keydown", (e) => {
       } catch (err) {
         player.attackMove = false;
       }
-      effects.spawnTargetPing(nearest);
+      effects.spawnTargetPing(nearest, COLOR.village);
       // Attempt basic attack (skills.tryBasicAttack will check cooldown/range)
       try { skills.tryBasicAttack(player, nearest); } catch (err) { /* ignore */ }
     } else {
@@ -2337,7 +2337,7 @@ function updateIndicators(dt) {
     selectionRing.visible = true;
     const p = selectedUnit.pos();
     selectionRing.position.set(p.x, 0.02, p.z);
-    const col = selectedUnit.team === "enemy" ? 0xff6060 : COLOR.fire;
+    const col = selectedUnit.team === "enemy" ? COLOR.village : COLOR.fire;
     selectionRing.material.color.setHex(col);
   } else {
     selectionRing.visible = false;

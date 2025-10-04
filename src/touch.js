@@ -282,7 +282,7 @@ export function initTouchControls({ player, skills, effects, aimPreview, attackP
         const nearest = (typeof getNearestEnemy === "function")
           ? getNearestEnemy(player.pos(), WORLD.attackRange * (WORLD.attackRangeMult || 1), enemies)
           : null;
-        if (nearest) {
+          if (nearest) {
           // select and perform basic attack immediately
           player.target = nearest;
           player.moveTarget = null;
@@ -292,7 +292,7 @@ export function initTouchControls({ player, skills, effects, aimPreview, attackP
           } catch (err) {
             player.attackMove = false;
           }
-          effects?.spawnTargetPing?.(nearest);
+          effects?.spawnTargetPing?.(nearest, COLOR.village);
         }
         // Always try basic attack (will fire in facing direction if no target)
         try { skills.tryBasicAttack(player, nearest); } catch (err) { /* ignore */ }
