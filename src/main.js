@@ -707,7 +707,7 @@ function updateFlagActive() {
     try { el.classList.toggle("active", !!isActive); } catch (_) {}
     // Inline highlight to match checkbox (earth accent) so it's always visible
     if (isActive) {
-      el.style.background = "linear-gradient(180deg, #caa36b, #6b5a49)";
+      el.style.background = "linear-gradient(180deg, var(--theme-light-brown), var(--theme-brown))";
       el.style.color = "var(--theme-accent)";
       el.style.borderColor = "rgba(106,143,78,0.6)";
       el.style.boxShadow = "0 6px 18px rgba(0,0,0,0.35), 0 0 10px rgba(202,163,107,0.28)";

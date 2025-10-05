@@ -6,7 +6,7 @@
 :root{
   /* Primary theme palette (EARTH THEME - moss/stone) */
   --theme-dark: #2d2a26;         /* deep basalt */
-  --theme-brown: #6b5a49;        /* primary earth brown */
+  --theme-earth-brown: #6b5a49;        /* primary earth brown */
   --theme-light-brown: #b08e63;  /* lighter sandstone */
   --theme-white: #ffffff;        /* clean white */
   --theme-accent: #6a8f4e;       /* moss green accent */
@@ -14,7 +14,7 @@
 
   /* Backwards-compatible aliases */
   --white: #fffaf5;
-  --brown: var(--theme-brown);
+  --brown: var(--theme-earth-brown);
   --dark-brown: #4a3f35;
   --light-brown: var(--theme-light-brown);
 
