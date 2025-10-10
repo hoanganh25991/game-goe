@@ -22,7 +22,7 @@ A lightweight prototype featuring DOTA‑style controls, earthen abilities, simp
 
 ## Google Play
 
-https://play.google.com/store/apps/details?id=io.github.hoanganh25991.gofsignature
+https://play.google.com/store/apps/details?id=io.github.hoanganh25991.goesignature
 
 ## Quick Start
 
